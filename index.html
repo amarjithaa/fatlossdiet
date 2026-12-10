@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala Style Fat Loss Diet Plan Creator - Healthy & Traditional</title>
+    <meta name="description" content="Generate a customized 7-day fat loss diet plan consisting entirely of traditional and healthy Kerala meals. Free, private, and works offline in your browser.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-decor" aria-hidden="true"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo-section">
+                <div class="logo-icon">🌴</div>
+                <h1>
+                    Fat Loss Diet Plan
+                    <span>Kerala Meals Edition</span>
+                </h1>
+            </div>
+            
+            <button class="theme-btn" id="theme-toggle" aria-label="Toggle Theme">
+                <!-- Sun Icon -->
+                <svg class="sun-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.01c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+                </svg>
+                <!-- Moon Icon -->
+                <svg class="moon-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10 0-4.8 3.5-8.9 8.2-9.8.6-.1 1.2.3 1.3.9.1.6-.2 1.2-.8 1.4-3.1 1.2-5.1 4.2-5.1 7.5 0 4.4 3.6 8 8 8 3.3 0 6.3-2 7.5-5.1.2-.6.8-.9 1.4-.8.6.1 1 .7.9 1.3-.9 4.7-5 8.2-9.8 8.2z"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Screen 1: SETUP FORM -->
+        <main id="setup-screen" class="screen active">
+            <div class="hero-header">
+                <h2>Tailored Fat Loss, Powered by Kerala Cuisine</h2>
+                <p>Enter your details below. We'll compute your metabolic needs and generate a healthy, portion-controlled weekly meal schedule featuring authentic Kerala preparations.</p>
+            </div>
+
+            <form id="diet-form" class="card-glass setup-form" novalidate>
+                <div class="form-grid">
+                    
+                    <!-- Gender selection -->
+                    <div class="form-group">
+                        <label>Biological Gender</label>
+                        <div class="gender-selector">
+                            <label class="choice-chip active" id="gender-male-label">
+                                <input type="radio" name="gender" value="male" checked required> Male ♂
+                            </label>
+                            <label class="choice-chip" id="gender-female-label">
+                                <input type="radio" name="gender" value="female" required> Female ♀
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Age Input -->
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <div class="input-container">
+                            <input type="number" id="age" name="age" min="15" max="100" placeholder="e.g. 28" required>
+                            <span class="input-suffix">yrs</span>
+                        </div>
+                    </div>
+
+                    <!-- Weight Input -->
+                    <div class="form-group">
+                        <label for="weight">Current Weight</label>
+                        <div class="input-container">
+                            <input type="number" id="weight" name="weight" min="30" max="250" step="0.1" placeholder="e.g. 78" required>
+                            <span class="input-suffix">kg</span>
+                        </div>
+                    </div>
+
+                    <!-- Height Input -->
+                    <div class="form-group">
+                        <label for="height">Height</label>
+                        <div class="input-container">
+                            <input type="number" id="height" name="height" min="100" max="250" placeholder="e.g. 172" required>
+                            <span class="input-suffix">cm</span>
+                        </div>
+                    </div>
+
+                    <!-- Food Preference selection -->
+                    <div class="form-group full-width">
+                        <label>Dietary Food Preference</label>
+                        <div class="preference-selector">
+                            <label class="choice-chip active" id="pref-nonveg-label">
+                                <input type="radio" name="preference" value="non-veg" checked required> Non-Veg (Fish/Chicken)
+                            </label>
+                            <label class="choice-chip" id="pref-eggitarian-label">
+                                <input type="radio" name="preference" value="eggitarian" required> Eggitarian (Veg + Egg)
+                            </label>
+                            <label class="choice-chip" id="pref-veg-label">
+                                <input type="radio" name="preference" value="vegetarian" required> Vegetarian (Strict Veg)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Activity Level selection -->
+                    <div class="form-group full-width">
+                        <label>Daily Activity Level</label>
+                        <div class="activity-cards">
+                            <div class="option-card active" data-value="1.2">
+                                <input type="radio" name="activity" value="1.2" checked>
+                                <span class="option-title">Sedentary</span>
+                                <span class="option-desc">Desk job, little to no weekly exercise.</span>
+                            </div>
+                            <div class="option-card" data-value="1.375">
+                                <input type="radio" name="activity" value="1.375">
+                                <span class="option-title">Light</span>
+                                <span class="option-desc">Light workouts/sports 1-3 days/week.</span>
+                            </div>
+                            <div class="option-card" data-value="1.55">
+                                <input type="radio" name="activity" value="1.55">
+                                <span class="option-title">Moderate</span>
+                                <span class="option-desc">Moderate training 3-5 days/week.</span>
+                            </div>
+                            <div class="option-card" data-value="1.725">
+                                <input type="radio" name="activity" value="1.725">
+                                <span class="option-title">Active</span>
+                                <span class="option-desc">Hard training or sports 6-7 days/week.</span>
+                            </div>
+                            <div class="option-card" data-value="1.9">
+                                <input type="radio" name="activity" value="1.9">
+                                <span class="option-title">Heavy</span>
+                                <span class="option-desc">Physical labor job or twice-daily sports.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Goal Loss Speed selection -->
+                    <div class="form-group full-width">
+                        <label>Target Weight Loss Speed</label>
+                        <div class="option-cards">
+                            <div class="option-card" data-value="250">
+                                <input type="radio" name="speed" value="250">
+                                <span class="option-title">Conservative (Slow & Steady)</span>
+                                <span class="option-desc">Deficit of ~250 kcal/day. Easiest to maintain with minimal food cuts.</span>
+                                <span class="option-meta">~0.25 kg loss / wk</span>
+                            </div>
+                            <div class="option-card active" data-value="500">
+                                <input type="radio" name="speed" value="500" checked>
+                                <span class="option-title">Moderate (Highly Recommended)</span>
+                                <span class="option-desc">Deficit of ~500 kcal/day. Perfect balance of speed and sustainability.</span>
+                                <span class="option-meta">~0.50 kg loss / wk</span>
+                            </div>
+                            <div class="option-card" data-value="750">
+                                <input type="radio" name="speed" value="750">
+                                <span class="option-title">Aggressive (Fast Pace)</span>
+                                <span class="option-desc">Deficit of ~750 kcal/day. Stricter portion control, requires solid discipline.</span>
+                                <span class="option-meta">~0.75 kg loss / wk</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        Generate Diet Plan
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </main>
+
+        <!-- Screen 2: LOADING -->
+        <div id="loading-screen" class="screen">
+            <div class="card-glass loading-box">
+                <div class="spinner"></div>
+                <p>Calculating TDEE & composing your Kerala diet schedule...</p>
+            </div>
+        </div>
+
+        <!-- Screen 3: RESULTS -->
+        <main id="results-screen" class="screen">
+            <div class="results-layout">
+                
+                <!-- Stat Dashboard Bar -->
+                <div class="results-header-bar">
+                    <!-- Calorie suggestion card -->
+                    <div class="stat-card">
+                        <div class="stat-icon calorie">🔥</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Daily Calories</span>
+                            <span class="stat-value" id="res-target-calories">-- kcal</span>
+                            <span class="stat-subtext" id="res-maintenance-cal">TDEE: -- kcal</span>
+                        </div>
+                    </div>
+
+                    <!-- Water intake suggestion card -->
+                    <div class="stat-card">
+                        <div class="stat-icon water">💧</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Water Target</span>
+                            <span class="stat-value" id="res-water-intake">-- Liters</span>
+                            <span class="stat-subtext">8 - 12 glasses daily</span>
+                        </div>
+                    </div>
+
+                    <!-- BMI status card -->
+                    <div class="stat-card">
+                        <div class="stat-icon bmi">⚖️</div>
+                        <div class="stat-info">
+                            <span class="stat-label">BMI & Status</span>
+                            <span class="stat-value" id="res-bmi">--</span>
+                            <span class="stat-subtext" id="res-bmi-status">Healthy</span>
+                        </div>
+                    </div>
+
+                    <!-- Selected Loss Speed status card -->
+                    <div class="stat-card">
+                        <div class="stat-icon speed">⚡</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Loss Speed</span>
+                            <span class="stat-value" id="res-loss-speed">-- kg/wk</span>
+                            <span class="stat-subtext">Safe Weight Deficit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Safety Warnings if any -->
+                <div class="safety-alert" id="calorie-floor-alert" style="display: none;">
+                    <div class="safety-alert-icon">⚠️</div>
+                    <div class="safety-alert-text">
+                        <h4>Calorie Intake Warning Capped for Safety</h4>
+                        <p>We adjusted your calorie target to the safe metabolic minimum (<span id="safety-floor-value">1200</span> kcal). For healthy fat loss, going below this is not recommended. Consider increasing daily steps to burn more energy instead of further reducing meals.</p>
+                    </div>
+                </div>
+
+                <!-- Action row -->
+                <div class="plan-section-header">
+                    <h3>Your Personalized Weekly Schedule</h3>
+                    <div class="action-buttons">
+                        <button class="btn-secondary" id="btn-print">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                <rect x="6" y="14" width="12" height="8"></rect>
+                            </svg>
+                            Print Plan
+                        </button>
+                        <button class="btn-secondary" id="btn-share">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="18" cy="5" r="3"></circle>
+                                <circle cx="6" cy="12" r="3"></circle>
+                                <circle cx="18" cy="19" r="3"></circle>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                            </svg>
+                            Share Plan
+                        </button>
+                        <button class="btn-primary" id="btn-edit" style="padding: 10px 18px; font-size: 14px;">
+                            Modify Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 7 Day Tabs Layout -->
+                <div class="weekly-grid" id="days-tabs-container">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <!-- Active Day Meals View -->
+                <div class="meals-viewer-panel" id="active-day-panel">
+                    <div class="viewer-header">
+                        <h4 class="viewer-title" id="active-day-title">Monday <span>Meals</span></h4>
+                        <div style="font-size: 13px; font-weight: 600; color: var(--text-secondary);">
+                            Day Total: <span id="active-day-calories" style="color: var(--secondary); font-weight: 700;">1450 kcal</span>
+                        </div>
+                    </div>
+                    
+                    <div class="meals-grid" id="active-day-meals">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Kerala Diet Tips Section -->
+                <div class="kerala-tips">
+                    <div class="tip-box">
+                        <div class="tip-icon">🥥</div>
+                        <div class="tip-content">
+                            <h4>The Kerala Fat Loss Cheat Sheet</h4>
+                            <p>Kerala food is nutrient-dense but can be heavy on carbs (rice) and fats (coconut/oil). Apply these simple hacks:</p>
+                            <ul>
+                                <li><strong>Reduce Rice Portions:</strong> Replace half your normal plate of rice with double portions of Thoran/Veggies.</li>
+                                <li><strong>Control Coconut Oil:</strong> Limit tempering/cooking oil to 1-2 teaspoons per meal.</li>
+                                <li><strong>Boost Protein:</strong> Ensure at least 15-20g of protein in every meal using lentils, eggs, lean fish, or chicken.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tip-box">
+                        <div class="tip-icon">☕</div>
+                        <div class="tip-content">
+                            <h4>Substitutions & Snacks</h4>
+                            <p>Feel free to have black tea/coffee or green tea without sugar. For snacks, if you feel hungry:</p>
+                            <ul>
+                                <li>Handful of roasted peanuts or raw almonds (unsalted).</li>
+                                <li>Spiced buttermilk (Sambharam) with ginger, curry leaves, and green chillies (highly recommended, practically 0 calories).</li>
+                                <li>1/2 cup of boiled pulses like green gram (Cherupayar) or black chickpeas (Kadala).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Printable 7 Days list for Print Media Layout (hidden on screen, shown when printing) -->
+                <div class="printable-days-list" id="printable-plan-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Designed with care. Fat Loss Diet Plan Creator. Runs entirely on your browser. No data leaves your machine.</p>
+        </footer>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
